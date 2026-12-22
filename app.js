@@ -1,0 +1,34 @@
+const API = "https://fakestoreapi.com/products";
+
+const productListElement = document.getElementById("productList");
+const loaderElement = document.getElementById("loader");
+
+async function fetchProducts() {
+  const response = await fetch(API);
+  const result = await response.json();
+  //console.log(result);
+
+  const productHTMLS = result
+    .map(function (product) {
+      const productCard = `
+<img
+            src="${product.image}"
+            alt=""
+          />,
+          <h3>${product.title}</h3>
+          ,
+          <p>$${product.price}</p>
+          <div class="button"><button id="button">Add to cart</button></div>
+    `;
+      return productCard;
+    })
+    .join(" ");
+  //console.log(productHTMLS);
+
+  //return result;
+  //console.log(result);
+
+  productListElement.innerHTML = productHTMLS;
+}
+fetchProducts();
+//console.log(result);
