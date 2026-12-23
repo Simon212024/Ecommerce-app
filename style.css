@@ -51,54 +51,55 @@
 }
 .loader {
   --color-1: #fff;
-  --color-2: rgba(255, 255, 255, 0.5);
-  --color-3: #ddd;
+  --color-2: #ff3d00;
   --size: 1px;
 
-  width: calc(320 * var(--size));
-  height: calc(150 * var(--size));
+  width: calc(48 * var(--size));
+  height: calc(48 * var(--size));
   display: block;
-  margin: auto;
+  margin: calc(15 * var(--size)) auto;
   position: relative;
-  background: var(--color-1);
+  color: var(--color-1);
   box-sizing: border-box;
+  animation: rotation 1s linear infinite;
 }
-.loader::after {
-  content: "";
-  width: calc(100% - calc(30 * var(--size)));
-  height: calc(100% - calc(30 * var(--size)));
-  top: calc(15 * var(--size));
-  left: calc(15 * var(--size));
+.loader::after,
+.loader::before {
+  content: '';
+  box-sizing: border-box;
   position: absolute;
-  display: flex;
-  align-items: center;
-  background-image:
-    linear-gradient(100deg, transparent, var(--color-2) 50%, transparent 80%),
-    radial-gradient(
-      circle calc(28 * var(--size)) at calc(28 * var(--size))
-        calc(28 * var(--size)),
-      var(--color-3) 99%,
-      transparent 0
-    ),
-    linear-gradient(var(--color-3) calc(24 * var(--size)), transparent 0),
-    linear-gradient(var(--color-3) calc(18 * var(--size)), transparent 0),
-    linear-gradient(var(--color-3) calc(66 * var(--size)), transparent 0);
-  background-repeat: no-repeat;
-  background-size:
-    calc(75 * var(--size)) calc(130 * var(--size)),
-    calc(55 * var(--size)) calc(56 * var(--size)),
-    calc(160 * var(--size)) calc(30 * var(--size)),
-    calc(260 * var(--size)) calc(20 * var(--size)),
-    calc(290 * var(--size)) calc(56 * var(--size));
-  background-position:
-    0% 0,
-    0 0,
-    calc(70 * var(--size)) calc(5 * var(--size)),
-    calc(70 * var(--size)) calc(38 * var(--size)),
-    0 calc(66 * var(--size));
-  box-sizing: border-box;
-  animation: animloader 1s linear infinite;
+  width: calc(24 * var(--size));
+  height: calc(24 * var(--size));
+  top: 0;
+  background-color: var(--color-1);
+  border-radius: 50%;
+  animation: scale50 1s infinite ease-in-out;
 }
+.loader::before {
+  top: auto;
+  bottom: 0;
+  background-color: var(--color-2);
+  animation-delay: 0.5s;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes scale50 {
+  0%,
+  100% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1);
+  }
+}
+
 
 @keyframes animloader {
   0% {

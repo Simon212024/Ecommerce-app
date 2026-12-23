@@ -2,10 +2,13 @@ const API = "https://fakestoreapi.com/products";
 
 const productListElement = document.getElementById("productList");
 const loaderElement = document.getElementById("loader");
+loaderElement.style.display = "none";
 
 async function fetchProducts() {
+  loaderElement.style.display = "block";
   const response = await fetch(API);
   const result = await response.json();
+
   //console.log(result);
 
   const productHTMLS = result
@@ -29,6 +32,7 @@ async function fetchProducts() {
   //console.log(result);
 
   productListElement.innerHTML = productHTMLS;
+  loaderElement.style.display = "none";
 }
 fetchProducts();
 //console.log(result);
