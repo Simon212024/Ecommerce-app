@@ -10,8 +10,8 @@ async function fetchProducts() {
 
   const productHTMLS = result
     .map(function (product) {
-      const productCard = `
-<img
+      const productCard = `<div id="productCard" class="productCard">
+          <img
             src="${product.image}"
             alt=""
           />,
@@ -19,6 +19,7 @@ async function fetchProducts() {
           ,
           <p>$${product.price}</p>
           <div class="button"><button id="button">Add to cart</button></div>
+        </div>
     `;
       return productCard;
     })
