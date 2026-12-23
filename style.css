@@ -33,7 +33,7 @@
   border-radius: 10px;
   display: flex;
   flex-direction: column;
-  width: 250px;
+  width: 200px;
   background-color: white;
   border: 2px solid gray;
   align-items: center;
@@ -43,11 +43,13 @@
 }
 #button {
   border-radius: 10px;
+  width: fit-content;
   color: black;
   background: linear-gradient(to right, #00c6ff, #7b2ff7);
   cursor: pointer;
-  padding: 10px 20px;
-  font-size: 22px;
+  padding: 10px;
+  font-size: 16px;
+  height: fit-content;
 }
 .loader {
   --color-1: #fff;
@@ -65,7 +67,7 @@
 }
 .loader::after,
 .loader::before {
-  content: '';
+  content: "";
   box-sizing: border-box;
   position: absolute;
   width: calc(24 * var(--size));
@@ -99,7 +101,6 @@
     transform: scale(1);
   }
 }
-
 
 @keyframes animloader {
   0% {
