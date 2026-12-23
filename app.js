@@ -14,9 +14,8 @@ async function fetchProducts() {
           <img
             src="${product.image}"
             alt=""
-          />,
+          />
           <h3>${product.title}</h3>
-          ,
           <p>$${product.price}</p>
           <div class="button"><button id="button">Add to cart</button></div>
         </div>
