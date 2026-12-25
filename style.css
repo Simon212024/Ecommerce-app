@@ -8,7 +8,7 @@
   background-color: red;*/
   align-items: center;
   border-bottom: 1px solid black;
-  background: linear-gradient(to right, green, blue);
+  /*background: linear-gradient(to right, green, blue);*/
   border-radius: 5px;
 }
 
@@ -119,4 +119,11 @@
       calc(70 * var(--size)) calc(38 * var(--size)),
       0 calc(66 * var(--size));
   }
+}
+#popUpForm {
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
 }

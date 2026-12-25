@@ -2,8 +2,20 @@ const API = "https://fakestoreapi.com/products";
 
 const productListElement = document.getElementById("productList");
 const loaderElement = document.getElementById("loader");
+const popUpformElement = document.getElementById("popUpform");
+const closeBtnElement = document.getElementById("closeBtn");
+const selectBtnElement = document.getElementById("selectBtn");
+const newItemBtnElement = document.getElementById("newItemBtn");
+
+popUpformElement.style.display = "none";
 loaderElement.style.display = "none";
 
+newItemBtnElement.addEventListener("click", function () {
+  popUpformElement.style.display = "block";
+});
+closeBtnElement.addEventListener("click", function () {
+  popUpformElement.style.display = "none";
+});
 async function fetchProducts() {
   loaderElement.style.display = "block";
   const response = await fetch(API);
