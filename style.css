@@ -13,10 +13,34 @@
 }
 
 #right {
-  text-decoration: none;
+  /*text-decoration: none;*/
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   color: black;
-  background-color: white;
+  /*background-color: white;*/
   border-radius: 5px;
+}
+
+#link {
+  text-decoration: none;
+  font-family: Arial, Helvetica, sans-serif;
+  color: black;
+}
+#newItemBtn {
+  color: white;
+  background-color: black;
+  border-radius: 7px;
+}
+#submitBtn {
+  color: white;
+  background-color: black;
+  border-radius: 7px;
+}
+#closeBtn {
+  color: white;
+  background-color: black;
+  border-radius: 7px;
 }
 
 #productList {
@@ -120,10 +144,18 @@
       0 calc(66 * var(--size));
   }
 }
-#popUpForm {
-  border-radius: 10px;
-  padding: 10px;
+.productForm {
   display: flex;
-  align-items: center;
   flex-direction: column;
+  gap: 10px;
+  background: white;
+  border: grey;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  width: 200px;
+}
+#input {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-style: italic;
 }
