@@ -2,30 +2,47 @@ const API = "https://fakestoreapi.com/products";
 
 const productListElement = document.getElementById("productList");
 const loaderElement = document.getElementById("loader");
-const popUpformElement = document.getElementById("popUpform");
+const popUpFormElement = document.getElementById("popUpForm");
 const closeBtnElement = document.getElementById("closeBtn");
 const selectBtnElement = document.getElementById("selectBtn");
 const newItemBtnElement = document.getElementById("newItemBtn");
+const titleElement = document.getElementById("title");
+const imageElement = document.getElementById("image");
+const priceElement = document.getElementById("price");
 
-popUpformElement.style.display = "none";
 loaderElement.style.display = "none";
 
+popUpFormElement.style.display = "none";
+
 newItemBtnElement.addEventListener("click", function () {
-  popUpformElement.style.display = "block";
+  popUpFormElement.style.display = "block";
 });
 closeBtnElement.addEventListener("click", function () {
-  popUpformElement.style.display = "none";
+  popUpFormElement.style.display = "none";
 });
+//JSON.parse converts BSON back to JSON format
+
 async function fetchProducts() {
   loaderElement.style.display = "block";
   const response = await fetch(API);
-  const result = await response.json();
+  const fetchedProducts = await response.json();
+
+  //Joining two arrays using a spread operator
+  const products = [...customProducts, ...fetchedProducts];
+
+  displayProducts(products);
 
   //console.log(result);
 
-  const productHTMLS = result
-    .map(function (product) {
-      const productCard = `<div id="productCard" class="productCard">
+  //console.log(productHTMLS);
+
+  //return result;
+  //console.log(result);
+
+  function displayProducts(products) {
+    const productHTMLS = products
+      .map(function (product) {
+        const productCard = `<div id="productCard" class="productCard">
           <img
             src="${product.image}"
             alt=""
@@ -35,16 +52,46 @@ async function fetchProducts() {
           <div class="button"><button id="button">Add to cart</button></div>
         </div>
     `;
-      return productCard;
-    })
-    .join(" ");
-  //console.log(productHTMLS);
+        return productCard;
+      })
+      .join(" ");
+    productListElement.innerHTML = productHTMLS;
+  }
 
-  //return result;
-  //console.log(result);
-
-  productListElement.innerHTML = productHTMLS;
   loaderElement.style.display = "none";
 }
 fetchProducts();
 //console.log(result);
+const customProducts = JSON.parse(localStorage.getItem("custom-product")) || [];
+console.log(customProducts);
+
+popUpFormElement.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const title = titleElement.value;
+  const image = imageElement.value;
+  const price = priceElement.value;
+
+  if (!title || !image || !price) {
+    alert("All inputs are required");
+    return;
+  }
+  const id = Date.now();
+
+  const product = {
+    id,
+    title,
+    image,
+    price,
+  };
+  //console.log(product);
+
+  customProducts.push(product);
+  fetchProducts();
+  title.value = "none";
+  image.value = "none";
+  price.value = "none";
+
+  //CHANGE TO BSON FORMAT TO STORE IT IN THE LOCAL STORAGE
+  localStorage.setItem("custom-product", JSON.stringify(customProducts));
+});
