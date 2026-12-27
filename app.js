@@ -9,6 +9,8 @@ const newItemBtnElement = document.getElementById("newItemBtn");
 const titleElement = document.getElementById("title");
 const imageElement = document.getElementById("image");
 const priceElement = document.getElementById("price");
+const submitBtnElement = document.getElementById("submitBtn");
+const addToCartButton = document.getElementById("button");
 
 loaderElement.style.display = "none";
 
@@ -88,10 +90,13 @@ popUpFormElement.addEventListener("submit", function (event) {
 
   customProducts.push(product);
   fetchProducts();
-  title.value = "none";
-  image.value = "none";
-  price.value = "none";
 
   //CHANGE TO BSON FORMAT TO STORE IT IN THE LOCAL STORAGE
   localStorage.setItem("custom-product", JSON.stringify(customProducts));
 });
+
+/*submitBtnElement.addEventListener("submit", function () {
+  title.value = "none";
+  image.value = "none";
+  price.value = "none";
+});*/
