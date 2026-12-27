@@ -7,6 +7,22 @@
     <title>Fetching Items From API</title>
   </head>
   <body>
+    <form id="popUpForm" class="productForm">
+      <button id="closeBtn" type="button">Close</button>
+      <div class="title">
+        <label id="input">Title</label>
+        <input id="title" type="text" placeholder="Enter product title" />
+      </div>
+      <div class="image">
+        <label id="input">Image</label>
+        <input id="image" type="url" placeholder="Enter product image URL" />
+      </div>
+      <div class="price">
+        <label id="input">Price</label>
+        <input id="price" type="number" placeholder="Enter product price" />
+      </div>
+      <button id="submitBtn" type="submit">Submit product</button>
+    </form>
     <div class="body">
       <div id="title">
         <div id="left" class="left">
@@ -14,20 +30,11 @@
           <h4>Joy for Every Budget</h4>
         </div>
         <div id="right" class="right">
-          <a href="#">See All</a>
+          <a id="link" href="#">See All</a>
           <button id="newItemBtn">Add a new Item</button>
         </div>
-        <form id="popUpForm" class="productForm">
-          <button id="closeBtn" type="button">Close</button>
-          <p>Title</p>
-          <input type="text" placeholder="Enter product title" />
-          <p>Image</p>
-          <input type="url" placeholder="Enter product image URL" />
-          <p>Price</p>
-          <input type="number" placeholder="Enter product price" />
-          <button id="submitBtn" type="submit">Submit product</button>
-        </form>
       </div>
+
       <div id="loader" class="load">
         <span class="loader"></span>
       </div>
