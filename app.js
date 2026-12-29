@@ -10,7 +10,6 @@ const titleElement = document.getElementById("title");
 const imageElement = document.getElementById("image");
 const priceElement = document.getElementById("price");
 const submitBtnElement = document.getElementById("submitBtn");
-const addToCartButton = document.getElementById("button");
 
 loaderElement.style.display = "none";
 
@@ -51,16 +50,20 @@ async function fetchProducts() {
           />
           <h3>${product.title}</h3>
           <p>$${product.price}</p>
-          <div class="button"><button id="button">Add to cart</button></div>
+          <div class="button"><button onClick=addToCart() id="button">Add to cart</button></div>
         </div>
     `;
         return productCard;
       })
       .join(" ");
     productListElement.innerHTML = productHTMLS;
+    loaderElement.style.display = "none";
   }
 
-  loaderElement.style.display = "none";
+  const addToCartButton = document.getElementById("button");
+  addToCartButton.addEventListener("click", addToCart);
+
+  function addToCart() {}
 }
 fetchProducts();
 //console.log(result);
@@ -93,10 +96,5 @@ popUpFormElement.addEventListener("submit", function (event) {
 
   //CHANGE TO BSON FORMAT TO STORE IT IN THE LOCAL STORAGE
   localStorage.setItem("custom-product", JSON.stringify(customProducts));
+  popUpFormElement.style.display = "none";
 });
-
-/*submitBtnElement.addEventListener("submit", function () {
-  title.value = "none";
-  image.value = "none";
-  price.value = "none";
-});*/
